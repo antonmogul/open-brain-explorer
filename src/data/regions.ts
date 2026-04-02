@@ -307,3 +307,18 @@ export const REGION_MAP: Record<string, BrainRegion> = Object.fromEntries(
 export const DEFAULT_COLOR_RGB: [number, number, number] = [0.78, 0.78, 0.78]; // #c8c8c8
 export const DIMMED_MULTIPLIER = 0.3;
 export const HOVER_INTENSITY = 0.6;
+
+/** Tour order: evolutionary importance, front-to-back */
+export const TOUR_ORDER: string[] = [
+  "prefrontal-cortex",
+  "brocas-area",
+  "wernickes-area",
+  "motor-cortex",
+  "somatosensory-cortex",
+  "visual-cortex",
+  "auditory-cortex",
+  "hippocampus",
+  "amygdala",
+  "cerebellum",
+  "brain-stem",
+];

@@ -8,17 +8,22 @@ import {
   type ReactNode,
 } from "react";
 import React from "react";
+import { TOUR_ORDER } from "@/data/regions";
 
 export type BrainNavigationState = {
   hoveredRegion: string | null;
   selectedRegion: string | null;
   isTransitioning: boolean;
+  tourIndex: number | null;
 };
 
 export type BrainNavigationActions = {
   hoverRegion: (id: string | null) => void;
   selectRegion: (id: string | null) => void;
   goHome: () => void;
+  startTour: () => void;
+  tourNext: () => void;
+  tourPrev: () => void;
 };
 
 type BrainNavigationContextType = BrainNavigationState &
@@ -36,6 +41,7 @@ export function BrainNavigationProvider({
   const [hoveredRegion, setHoveredRegion] = useState<string | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [tourIndex, setTourIndex] = useState<number | null>(null);
 
   const hoverRegion = useCallback(
     (id: string | null) => {
@@ -52,10 +58,13 @@ export function BrainNavigationProvider({
       setIsTransitioning(true);
       setSelectedRegion(id);
       setHoveredRegion(null);
-      // Allow time for camera animation
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 900);
+      if (id) {
+        const idx = TOUR_ORDER.indexOf(id);
+        setTourIndex(idx >= 0 ? idx : null);
+      } else {
+        setTourIndex(null);
+      }
+      setTimeout(() => setIsTransitioning(false), 2200);
     },
     [isTransitioning]
   );
@@ -65,18 +74,52 @@ export function BrainNavigationProvider({
     setIsTransitioning(true);
     setSelectedRegion(null);
     setHoveredRegion(null);
-    setTimeout(() => {
-      setIsTransitioning(false);
-    }, 700);
+    setTourIndex(null);
+    setTimeout(() => setIsTransitioning(false), 1000);
   }, [isTransitioning]);
+
+  const startTour = useCallback(() => {
+    if (isTransitioning) return;
+    setIsTransitioning(true);
+    setTourIndex(0);
+    setSelectedRegion(TOUR_ORDER[0]);
+    setHoveredRegion(null);
+    setTimeout(() => setIsTransitioning(false), 2200);
+  }, [isTransitioning]);
+
+  const tourNext = useCallback(() => {
+    if (isTransitioning || tourIndex === null) return;
+    const nextIdx = tourIndex + 1;
+    if (nextIdx >= TOUR_ORDER.length) return;
+    setIsTransitioning(true);
+    setTourIndex(nextIdx);
+    setSelectedRegion(TOUR_ORDER[nextIdx]);
+    setHoveredRegion(null);
+    setTimeout(() => setIsTransitioning(false), 2200);
+  }, [isTransitioning, tourIndex]);
+
+  const tourPrev = useCallback(() => {
+    if (isTransitioning || tourIndex === null) return;
+    const prevIdx = tourIndex - 1;
+    if (prevIdx < 0) return;
+    setIsTransitioning(true);
+    setTourIndex(prevIdx);
+    setSelectedRegion(TOUR_ORDER[prevIdx]);
+    setHoveredRegion(null);
+    setTimeout(() => setIsTransitioning(false), 2200);
+  }, [isTransitioning, tourIndex]);
 
   const value: BrainNavigationContextType = {
     hoveredRegion,
     selectedRegion,
     isTransitioning,
+    tourIndex,
     hoverRegion,
     selectRegion,
     goHome,
+    startTour,
+    tourNext,
+    tourPrev,
   };
 
   return React.createElement(
