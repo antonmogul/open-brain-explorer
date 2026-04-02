@@ -6,22 +6,21 @@ import { REGION_MAP } from "@/data/regions";
 export default function RegionLabel() {
   const { hoveredRegion, selectedRegion } = useBrainNavigation();
 
-  // Only show label on hover when no region is selected
   if (!hoveredRegion || selectedRegion) return null;
 
   const region = REGION_MAP[hoveredRegion];
   if (!region) return null;
 
   return (
-    <div className="fixed top-20 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+    <div className="fixed top-24 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
       <div
-        className="glass px-5 py-3 text-center"
-        style={{
-          borderColor: `${region.color}30`,
-        }}
+        className="glass-card px-6 py-3.5 text-center animate-fade-in"
+        style={{ borderColor: `${region.color}25` }}
       >
-        <p className="text-sm font-medium text-white/90">{region.name}</p>
-        <p className="text-xs text-white/50 mt-0.5">{region.subtitle}</p>
+        <p className="text-sm font-medium text-white/85 tracking-wide">{region.name}</p>
+        <p className="text-[11px] text-white/40 mt-1 font-light tracking-wider uppercase">
+          {region.subtitle}
+        </p>
       </div>
     </div>
   );

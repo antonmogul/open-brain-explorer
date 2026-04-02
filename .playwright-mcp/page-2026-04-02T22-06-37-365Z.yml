@@ -1,0 +1,38 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner:
+      - button "Back" [ref=e44] [cursor=pointer]:
+        - img [ref=e45]
+        - text: Back
+    - generic [ref=e3]:
+      - generic [ref=e47]:
+        - generic [ref=e52]:
+          - heading "Broca's Area" [level=2] [ref=e105]
+          - paragraph [ref=e56]: The Speech Producer
+        - generic [ref=e58]:
+          - button "Previous region" [disabled] [ref=e59]:
+            - img [ref=e60]
+          - button "Next region" [disabled] [ref=e74]:
+            - img [ref=e75]
+      - generic [ref=e78]:
+        - generic [ref=e80]:
+          - img [ref=e81]
+          - paragraph [ref=e83]: Located in the left frontal lobe, specifically in the inferior frontal gyrus (pars opercularis and pars triangularis). Sits just above and forward of the left ear.
+        - generic [ref=e84]:
+          - heading "Key Functions" [level=3] [ref=e85]
+          - list [ref=e86]:
+            - listitem [ref=e87]: Speech production and articulation
+            - listitem [ref=e89]: Grammar and sentence construction
+            - listitem [ref=e91]: Language-related motor planning
+            - listitem [ref=e93]: Verbal working memory
+            - listitem [ref=e95]: Processing complex syntax
+        - generic [ref=e98]:
+          - paragraph [ref=e99]: Broca's area is the brain's speech production centre, named after French physician Paul Broca, who identified it in 1861. This region transforms your thoughts and intentions into the precise motor sequences needed for fluent speech — coordinating over 100 muscles in your lips, tongue, jaw, larynx, and respiratory system.
+          - paragraph [ref=e100]: But Broca's area does far more than just move muscles. It is deeply involved in grammar and syntax — the structural rules that turn words into meaningful sentences. When you correctly say "the dog chased the cat" instead of producing a jumble of words, Broca's area is organising that structure.
+          - paragraph [ref=e101]: Damage to Broca's area causes a condition called Broca's aphasia, where patients understand language perfectly but struggle to produce it. Their speech becomes telegraphic — short, effortful phrases stripped of grammar words. A patient might say "Walk... dog... park" instead of "I walked the dog to the park." They know exactly what they want to say; they just cannot get the words out properly.
+        - generic [ref=e102]:
+          - paragraph [ref=e103]: Fun Fact
+          - paragraph [ref=e104]: Broca's area is almost always on the left side of the brain — even in about 70% of left-handed people. This left-hemisphere dominance for language is one of the most consistent asymmetries in the human brain.
+  - button "Open Next.js Dev Tools" [ref=e39] [cursor=pointer]:
+    - img [ref=e40]
+  - alert [ref=e43]

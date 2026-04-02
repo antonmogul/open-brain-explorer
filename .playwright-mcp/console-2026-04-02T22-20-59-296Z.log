@@ -1,0 +1,277 @@
+[      74ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[      82ms] [LOG] [HMR] connected @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     169ms] [WARNING] THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   58007ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   58017ms] [LOG] [HMR] connected @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[   58088ms] [WARNING] THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  107230ms] [WARNING] THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  240099ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  240130ms] [ERROR] ./src/app/globals.css:655:8
+Parsing CSS source code failed
+  653 |   }
+  654 | }
+> 655 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  656 | :root {
+  657 |   --background: #08080d;
+  658 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:655:8
+  653 |   }
+  654 | }
+> 655 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  656 | :root {
+  657 |   --background: #08080d;
+  658 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  240187ms] [ERROR] ./src/app/globals.css:655:8
+Parsing CSS source code failed
+  653 |   }
+  654 | }
+> 655 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  656 | :root {
+  657 |   --background: #08080d;
+  658 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:655:8
+  653 |   }
+  654 | }
+> 655 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  656 | :root {
+  657 |   --background: #08080d;
+  658 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  240246ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  249871ms] [ERROR] ./src/app/globals.css:655:8
+Parsing CSS source code failed
+  653 |   }
+  654 | }
+> 655 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  656 | :root {
+  657 |   --background: #08080d;
+  658 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:655:8
+  653 |   }
+  654 | }
+> 655 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  656 | :root {
+  657 |   --background: #08080d;
+  658 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  249928ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  260219ms] [ERROR] ./src/app/globals.css:655:8
+Parsing CSS source code failed
+  653 |   }
+  654 | }
+> 655 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  656 | :root {
+  657 |   --background: #08080d;
+  658 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:655:8
+  653 |   }
+  654 | }
+> 655 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  656 | :root {
+  657 |   --background: #08080d;
+  658 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  260277ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  282424ms] [ERROR] ./src/app/globals.css:731:8
+Parsing CSS source code failed
+  729 |   }
+  730 | }
+> 731 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  732 | :root {
+  733 |   --background: #08080d;
+  734 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:731:8
+  729 |   }
+  730 | }
+> 731 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  732 | :root {
+  733 |   --background: #08080d;
+  734 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  282476ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  293894ms] [ERROR] ./src/app/globals.css:756:8
+Parsing CSS source code failed
+  754 |   }
+  755 | }
+> 756 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  757 | :root {
+  758 |   --background: #08080d;
+  759 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:756:8
+  754 |   }
+  755 | }
+> 756 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  757 | :root {
+  758 |   --background: #08080d;
+  759 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  293945ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  312448ms] [ERROR] ./src/app/globals.css:771:8
+Parsing CSS source code failed
+  769 |   }
+  770 | }
+> 771 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  772 | :root {
+  773 |   --background: #08080d;
+  774 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:771:8
+  769 |   }
+  770 | }
+> 771 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  772 | :root {
+  773 |   --background: #08080d;
+  774 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  312500ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  343146ms] [ERROR] ./src/app/globals.css:792:8
+Parsing CSS source code failed
+  790 |   }
+  791 | }
+> 792 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  793 | :root {
+  794 |   --background: #08080d;
+  795 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:792:8
+  790 |   }
+  791 | }
+> 792 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  793 | :root {
+  794 |   --background: #08080d;
+  795 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  343198ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  369990ms] [ERROR] ./src/app/globals.css:807:8
+Parsing CSS source code failed
+  805 |   }
+  806 | }
+> 807 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  808 | :root {
+  809 |   --background: #08080d;
+  810 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:807:8
+  805 |   }
+  806 | }
+> 807 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  808 | :root {
+  809 |   --background: #08080d;
+  810 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  370042ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  393435ms] [ERROR] ./src/app/globals.css:825:8
+Parsing CSS source code failed
+  823 |   }
+  824 | }
+> 825 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  826 | :root {
+  827 |   --background: #08080d;
+  828 |   --foreground: #e8e8ec;
+
+@import rules must precede all rules aside from @charset and @layer statements
+
+Generated code of PostCSS transform of file content of src/app/globals.css:
+./src/app/globals.css:825:8
+  823 |   }
+  824 | }
+> 825 | @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;...
+      |        ^
+  826 | :root {
+  827 |   --background: #08080d;
+  828 |   --foreground: #e8e8ec;
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component] @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[  393489ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431

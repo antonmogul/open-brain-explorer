@@ -1,0 +1,52 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner:
+      - button "Back" [ref=e45] [cursor=pointer]:
+        - img [ref=e46]
+        - text: Back
+    - generic [ref=e3]:
+      - generic [ref=e48]:
+        - generic [ref=e53]:
+          - heading "Prefrontal Cortex" [level=2] [ref=e54]
+          - paragraph [ref=e55]: The Executive Centre
+        - generic [ref=e57]:
+          - button "Previous region" [disabled] [ref=e58]:
+            - img [ref=e59]
+          - button "Next region" [disabled] [ref=e73]:
+            - img [ref=e74]
+      - generic [ref=e78]:
+        - generic [ref=e79]:
+          - heading "Prefrontal Cortex" [level=2] [ref=e80]
+          - paragraph [ref=e81]: The Executive Centre
+        - generic [ref=e83]:
+          - img [ref=e85]
+          - generic [ref=e87]:
+            - paragraph [ref=e88]: Location
+            - paragraph [ref=e89]: Located at the very front of the brain, just behind the forehead. It spans both hemispheres and is the largest region of the frontal lobe.
+        - generic [ref=e90]:
+          - paragraph [ref=e91]: Key Functions
+          - list [ref=e92]:
+            - listitem [ref=e93]:
+              - generic [ref=e95]: Decision-making and planning
+            - listitem [ref=e96]:
+              - generic [ref=e98]: Working memory and attention
+            - listitem [ref=e99]:
+              - generic [ref=e101]: Personality expression
+            - listitem [ref=e102]:
+              - generic [ref=e104]: Impulse control and social behaviour
+            - listitem [ref=e105]:
+              - generic [ref=e107]: Abstract thinking and reasoning
+        - generic [ref=e108]:
+          - paragraph [ref=e109]: About
+          - generic [ref=e110]:
+            - paragraph [ref=e111]: "The prefrontal cortex is often called the CEO of the brain. It is the last region to fully mature — not completing development until around age 25 — and it is what makes us distinctly human. This region orchestrates our most complex cognitive abilities: weighing options, planning for the future, and regulating our emotions."
+            - paragraph [ref=e112]: When you resist the urge to check your phone during a conversation, or when you weigh the pros and cons of a major life decision, your prefrontal cortex is hard at work. It acts as a sophisticated filter, helping you prioritise relevant information while suppressing distracting impulses.
+            - paragraph [ref=e113]: Damage to this area can profoundly alter personality and judgement. The famous case of Phineas Gage in 1848, who survived an iron rod through his prefrontal cortex, demonstrated how critical this region is for social behaviour — he went from a responsible worker to an impulsive, unreliable man.
+        - generic [ref=e114]:
+          - generic [ref=e115]:
+            - img "lightbulb" [ref=e116]: 💡
+            - paragraph [ref=e117]: Fun Fact
+          - paragraph [ref=e118]: Your prefrontal cortex is not fully developed until your mid-twenties, which is why car rental companies charge extra for drivers under 25 — they are literally still building their decision-making hardware.
+  - button "Open Next.js Dev Tools" [ref=e40] [cursor=pointer]:
+    - img [ref=e41]
+  - alert [ref=e44]

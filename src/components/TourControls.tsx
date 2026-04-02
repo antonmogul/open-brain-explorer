@@ -13,65 +13,51 @@ export default function TourControls() {
   const isLast = tourIndex === TOUR_ORDER.length - 1;
 
   return (
-    <div className="flex items-center gap-4">
-      {/* Previous */}
+    <div className="flex items-center gap-5">
       <button
         onClick={tourPrev}
         disabled={isFirst || isTransitioning}
-        className="w-10 h-10 rounded-full glass flex items-center justify-center
-          transition-opacity duration-300 cursor-pointer
-          disabled:opacity-20 disabled:cursor-default
-          hover:bg-white/10"
+        className="w-9 h-9 rounded-full glass-pill flex items-center justify-center
+          cursor-pointer disabled:opacity-15 disabled:cursor-default
+          hover:bg-white/10 transition-all duration-300"
         aria-label="Previous region"
       >
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-          <path
-            d="M11 14L6 9L11 4"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+          <path d="M11 14L6 9L11 4" stroke="currentColor" strokeWidth="1.5"
+            strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
-      {/* Progress dots */}
-      <div className="flex gap-1.5">
+      <div className="flex gap-2">
         {TOUR_ORDER.map((_, i) => (
           <div
             key={i}
-            className="w-1.5 h-1.5 rounded-full transition-all duration-300"
+            className="rounded-full transition-all duration-500"
             style={{
+              width: i === tourIndex ? 16 : 5,
+              height: 5,
               background:
                 i === tourIndex
-                  ? "rgba(255,255,255,0.9)"
+                  ? "rgba(255,255,255,0.8)"
                   : i < tourIndex
-                    ? "rgba(255,255,255,0.35)"
-                    : "rgba(255,255,255,0.15)",
-              transform: i === tourIndex ? "scale(1.4)" : "scale(1)",
+                    ? "rgba(255,255,255,0.3)"
+                    : "rgba(255,255,255,0.1)",
             }}
           />
         ))}
       </div>
 
-      {/* Next */}
       <button
         onClick={tourNext}
         disabled={isLast || isTransitioning}
-        className="w-10 h-10 rounded-full glass flex items-center justify-center
-          transition-opacity duration-300 cursor-pointer
-          disabled:opacity-20 disabled:cursor-default
-          hover:bg-white/10"
+        className="w-9 h-9 rounded-full glass-pill flex items-center justify-center
+          cursor-pointer disabled:opacity-15 disabled:cursor-default
+          hover:bg-white/10 transition-all duration-300"
         aria-label="Next region"
       >
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-          <path
-            d="M7 4L12 9L7 14"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+          <path d="M7 4L12 9L7 14" stroke="currentColor" strokeWidth="1.5"
+            strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
     </div>

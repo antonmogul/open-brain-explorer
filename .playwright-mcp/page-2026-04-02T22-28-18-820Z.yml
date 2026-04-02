@@ -1,0 +1,21 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner:
+      - generic:
+        - heading "Parts of the Brain" [level=1]
+    - generic [ref=e10]:
+      - button "▶ Start Tour" [ref=e11] [cursor=pointer]
+      - button "Prefrontal Cortex" [ref=e13] [cursor=pointer]: Prefrontal Cortex
+      - button "Motor Cortex" [ref=e15] [cursor=pointer]: Motor Cortex
+      - button "Somatosensory Cortex" [ref=e17] [cursor=pointer]: Somatosensory Cortex
+      - button "Broca's Area" [ref=e19] [cursor=pointer]: Broca's Area
+      - button "Wernicke's Area" [ref=e21] [cursor=pointer]: Wernicke's Area
+      - button "Visual Cortex" [ref=e23] [cursor=pointer]: Visual Cortex
+      - button "Auditory Cortex" [ref=e25] [cursor=pointer]: Auditory Cortex
+      - button "Hippocampus" [ref=e27] [cursor=pointer]: Hippocampus
+      - button "Amygdala" [ref=e29] [cursor=pointer]: Amygdala
+      - button "Cerebellum" [ref=e31] [cursor=pointer]: Cerebellum
+      - button "Brain Stem" [ref=e33] [cursor=pointer]: Brain Stem
+  - button "Open Next.js Dev Tools" [ref=e40] [cursor=pointer]:
+    - img [ref=e41]
+  - alert [ref=e44]

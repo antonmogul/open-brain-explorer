@@ -1,15 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0f;
-  --foreground: #ededed;
+  --background: #08080d;
+  --foreground: #e8e8ec;
+  --surface: rgba(255, 255, 255, 0.04);
 
-  /* Calm-style easing curves */
   --ease-calm-move: cubic-bezier(0.25, 0.1, 0.25, 1.0);
   --ease-calm-fade: cubic-bezier(0.4, 0.0, 0.2, 1.0);
   --ease-calm-spring: cubic-bezier(0.34, 1.56, 0.64, 1.0);
 
-  /* Region background gradient — set dynamically via JS */
   --region-color: transparent;
   --region-color-dim: transparent;
 }
@@ -26,117 +26,132 @@ body {
   overflow: hidden;
   background: var(--background);
   color: var(--foreground);
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dynamic gradient background — transitions when region is selected */
+/* ─── Dynamic background ─── */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   background:
     radial-gradient(
-      ellipse at 30% 50%,
-      var(--region-color-dim, rgba(30, 30, 50, 0.3)) 0%,
-      transparent 60%
+      ellipse at 25% 45%,
+      var(--region-color-dim, rgba(25, 25, 50, 0.25)) 0%,
+      transparent 55%
     ),
     radial-gradient(
-      ellipse at 70% 30%,
-      var(--region-color-dim, rgba(30, 30, 50, 0.15)) 0%,
-      transparent 50%
+      ellipse at 75% 25%,
+      var(--region-color-dim, rgba(25, 25, 50, 0.12)) 0%,
+      transparent 45%
     ),
     var(--background);
-  transition: background 800ms var(--ease-calm-fade);
+  transition: background 1000ms var(--ease-calm-fade);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Glass card base */
-.glass {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
-}
-
-.glass-strong {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-}
-
-/* Glass pill (for nav items) */
-.glass-pill {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* ─── Glass surfaces ─── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.05) inset,
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card-highlight {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.06) inset,
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 9999px;
   transition:
-    background 250ms var(--ease-calm-fade),
-    border-color 250ms var(--ease-calm-fade),
-    transform 250ms var(--ease-calm-fade),
-    box-shadow 250ms var(--ease-calm-fade);
+    all 300ms var(--ease-calm-fade);
 }
 
 .glass-pill:hover {
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateY(-1px);
-}
-
-/* Card enter/exit animations */
-@keyframes cardSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes cardSlideOut {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.98);
-  }
-}
-
-.card-enter {
-  animation: cardSlideIn 600ms var(--ease-calm-fade) both;
-}
-
-/* Hide scrollbar for nav */
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* Custom scrollbar for panels */
-.panel-scroll::-webkit-scrollbar {
-  width: 4px;
-}
-.panel-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.panel-scroll::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.12);
-  border-radius: 2px;
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ─── Glass panel background ─── */
+.glass-panel {
+  background: rgba(12, 12, 18, 0.75);
+  backdrop-filter: blur(40px) saturate(1.1);
+  -webkit-backdrop-filter: blur(40px) saturate(1.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Typography ─── */
+.font-display {
+  font-family: "DM Serif Display", Georgia, serif;
+}
+
+/* ─── Animations ─── */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: fadeSlideUp 700ms var(--ease-calm-fade) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 500ms var(--ease-calm-fade) both;
+}
+
+/* ─── Scrollbar ─── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { scrollbar-width: none; }
+
+.panel-scroll::-webkit-scrollbar { width: 3px; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
 }
 .panel-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Section label ─── */
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
 }
