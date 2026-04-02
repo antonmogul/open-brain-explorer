@@ -150,12 +150,8 @@ export default function BrainModel({
   const groupRef = useRef<THREE.Group>(null);
   const { selectedRegion } = useBrainNavigation();
 
-  // Slow auto-rotation when no region is selected
-  useFrame((_, delta) => {
-    if (groupRef.current && !selectedRegion) {
-      groupRef.current.rotation.y += delta * 0.15;
-    }
-  });
+  // No auto-rotation — user controls the brain manually
+  useFrame(() => {});
 
   return (
     <group ref={groupRef} rotation={[-0.1, Math.PI * 0.55, 0]}>
