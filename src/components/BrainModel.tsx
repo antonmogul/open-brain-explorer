@@ -17,6 +17,7 @@ type HemisphereMeshProps = {
   hemisphere: "left" | "right";
   regionMap: RegionMap;
   position?: [number, number, number];
+  onGeometryReady?: (geo: THREE.BufferGeometry) => void;
 };
 
 function HemisphereMesh({
@@ -24,19 +25,18 @@ function HemisphereMesh({
   hemisphere,
   regionMap,
   position = [0, 0, 0],
+  onGeometryReady,
 }: HemisphereMeshProps) {
   const { scene } = useGLTF(url);
   const meshRef = useRef<THREE.Mesh>(null);
   const { hoveredRegion, selectedRegion, hoverRegion, selectRegion } =
     useBrainNavigation();
 
-  // Build the face→region lookup once
   const faceToRegion = useMemo(
     () => buildFaceToRegionMap(regionMap, hemisphere),
     [regionMap, hemisphere]
   );
 
-  // Extract geometry from the loaded GLB
   const geometry = useMemo(() => {
     let geo: THREE.BufferGeometry | null = null;
     scene.traverse((child) => {
@@ -47,12 +47,10 @@ function HemisphereMesh({
 
     if (!geo) return null;
 
-    // Convert to non-indexed geometry for proper per-face colouring
     const nonIndexed = (geo as THREE.BufferGeometry).index
       ? (geo as THREE.BufferGeometry).toNonIndexed()
       : (geo as THREE.BufferGeometry);
 
-    // Initialize colour attribute with default grey
     const posCount = nonIndexed.attributes.position.count;
     const colors = new Float32Array(posCount * 3);
     for (let i = 0; i < posCount; i++) {
@@ -61,10 +59,16 @@ function HemisphereMesh({
       colors[i * 3 + 2] = 0.78;
     }
     nonIndexed.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
     nonIndexed.computeVertexNormals();
     return nonIndexed;
   }, [scene]);
+
+  // Notify parent of the geometry for region extraction
+  useEffect(() => {
+    if (geometry && onGeometryReady) {
+      onGeometryReady(geometry);
+    }
+  }, [geometry, onGeometryReady]);
 
   // Update colours when hover/selection changes
   useEffect(() => {
@@ -82,7 +86,6 @@ function HemisphereMesh({
     colorAttr.needsUpdate = true;
   }, [geometry, faceToRegion, hoveredRegion, selectedRegion]);
 
-  // Handle pointer events
   const onPointerMove = useCallback(
     (e: ThreeEvent<PointerEvent>) => {
       e.stopPropagation();
@@ -127,6 +130,7 @@ function HemisphereMesh({
         roughness={0.65}
         metalness={0.05}
         side={THREE.DoubleSide}
+        transparent
       />
     </mesh>
   );
@@ -134,16 +138,22 @@ function HemisphereMesh({
 
 type BrainModelProps = {
   regionMap: RegionMap;
+  onLeftGeometryReady?: (geo: THREE.BufferGeometry) => void;
+  onRightGeometryReady?: (geo: THREE.BufferGeometry) => void;
 };
 
-export default function BrainModel({ regionMap }: BrainModelProps) {
+export default function BrainModel({
+  regionMap,
+  onLeftGeometryReady,
+  onRightGeometryReady,
+}: BrainModelProps) {
   const groupRef = useRef<THREE.Group>(null);
   const { selectedRegion } = useBrainNavigation();
 
   // Slow auto-rotation when no region is selected
   useFrame((_, delta) => {
     if (groupRef.current && !selectedRegion) {
-      groupRef.current.rotation.y += delta * 0.15; // ~6 seconds per revolution
+      groupRef.current.rotation.y += delta * 0.15;
     }
   });
 
@@ -153,16 +163,17 @@ export default function BrainModel({ regionMap }: BrainModelProps) {
         url="/models/brain-left.glb"
         hemisphere="left"
         regionMap={regionMap}
+        onGeometryReady={onLeftGeometryReady}
       />
       <HemisphereMesh
         url="/models/brain-right.glb"
         hemisphere="right"
         regionMap={regionMap}
+        onGeometryReady={onRightGeometryReady}
       />
     </group>
   );
 }
 
-// Preload the brain models
 useGLTF.preload("/models/brain-left.glb");
 useGLTF.preload("/models/brain-right.glb");
