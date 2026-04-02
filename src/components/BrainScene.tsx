@@ -38,7 +38,7 @@ function CameraController() {
         controls.update();
       });
     } else {
-      const homePos = new THREE.Vector3(0, 8, 75);
+      const homePos = new THREE.Vector3(0, 5, 85);
       const homeTarget = new THREE.Vector3(0, 0, 0);
       const startPos = controls.object.position.clone();
       const startTarget = controls.target.clone();
@@ -89,8 +89,8 @@ export default function BrainScene({
   return (
     <Canvas
       camera={{
-        position: [0, 8, 75],
-        fov: 45,
+        position: [0, 5, 85],
+        fov: 42,
         near: 0.1,
         far: 500,
       }}

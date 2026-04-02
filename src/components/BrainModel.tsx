@@ -158,7 +158,7 @@ export default function BrainModel({
   });
 
   return (
-    <group ref={groupRef} rotation={[0, 0, 0]}>
+    <group ref={groupRef} rotation={[-Math.PI * 0.08, 0, 0]}>
       <HemisphereMesh
         url="/models/brain-left.glb"
         hemisphere="left"
