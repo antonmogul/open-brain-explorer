@@ -1,8 +1,0 @@
-[      73ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
-[      84ms] [LOG] [HMR] connected @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
-[     167ms] [WARNING] THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
-[   26183ms] [WARNING] THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
-[   61343ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
-[   61373ms] [LOG] [Fast Refresh] done in 27ms @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
-[   67185ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
-[   67215ms] [LOG] [Fast Refresh] done in 36ms @ http://localhost:3002/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
