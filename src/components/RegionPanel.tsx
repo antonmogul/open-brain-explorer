@@ -3,30 +3,16 @@
 import { useBrainNavigation } from "@/hooks/useBrainNavigation";
 import { REGION_MAP } from "@/data/regions";
 import GlassCard from "./GlassCard";
-import TourControls from "./TourControls";
 
 export default function RegionPanel() {
-  const { selectedRegion, tourIndex } = useBrainNavigation();
+  const { selectedRegion } = useBrainNavigation();
 
   const region = selectedRegion ? REGION_MAP[selectedRegion] : null;
 
   if (!region) return null;
 
   return (
-    <div className="h-full overflow-y-auto panel-scroll py-8 px-6 lg:px-8">
-      {/* Region title */}
-      <div className="mb-6 card-enter">
-        <h2
-          className="text-3xl md:text-4xl font-bold leading-tight"
-          style={{ color: region.color }}
-        >
-          {region.name}
-        </h2>
-        <p className="text-base text-white/50 mt-1 italic">
-          {region.subtitle}
-        </p>
-      </div>
-
+    <div className="h-full overflow-y-auto panel-scroll pt-16 pb-8 px-6 lg:px-8">
       {/* Location card */}
       <GlassCard regionColor={region.color} index={0} className="p-5 mb-4">
         <div className="flex gap-3">
@@ -96,12 +82,6 @@ export default function RegionPanel() {
         </p>
       </GlassCard>
 
-      {/* Tour controls */}
-      {tourIndex !== null && (
-        <div className="flex justify-center mt-4 mb-8 card-enter" style={{ animationDelay: "320ms" }}>
-          <TourControls />
-        </div>
-      )}
     </div>
   );
 }

@@ -38,7 +38,7 @@ function CameraController() {
         controls.update();
       });
     } else {
-      const homePos = new THREE.Vector3(0, 8, 50);
+      const homePos = new THREE.Vector3(0, 8, 75);
       const homeTarget = new THREE.Vector3(0, 0, 0);
       const startPos = controls.object.position.clone();
       const startTarget = controls.target.clone();
@@ -59,7 +59,7 @@ function CameraController() {
       enablePan={false}
       enableZoom={true}
       minDistance={25}
-      maxDistance={100}
+      maxDistance={120}
       enableDamping
       dampingFactor={0.08}
     />
@@ -89,8 +89,8 @@ export default function BrainScene({
   return (
     <Canvas
       camera={{
-        position: [0, 8, 50],
-        fov: 50,
+        position: [0, 8, 75],
+        fov: 45,
         near: 0.1,
         far: 500,
       }}

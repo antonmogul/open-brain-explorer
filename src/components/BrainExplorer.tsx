@@ -34,7 +34,7 @@ function BrainExplorerInner({ regionMap }: BrainExplorerInnerProps) {
       );
       document.documentElement.style.setProperty(
         "--region-color-dim",
-        `${region.color}25`,
+        `${region.color}55`,
       );
     } else {
       document.documentElement.style.setProperty(
@@ -88,7 +88,7 @@ function BrainExplorerInner({ regionMap }: BrainExplorerInnerProps) {
           {/* Isolated region piece — shown when selected */}
           {selectedRegion && (
             <div
-              className="absolute inset-0 flex flex-col items-center justify-center"
+              className="absolute inset-0 flex flex-col items-center justify-center pb-16"
             >
               <IsolatedRegion
                 regionId={selectedRegion}
@@ -133,6 +133,7 @@ function BrainExplorerInner({ regionMap }: BrainExplorerInnerProps) {
             width: selectedRegion ? "55%" : "0%",
             opacity: selectedRegion ? 1 : 0,
             transitionTimingFunction: CSS_EASINGS.calmMove,
+            background: selectedRegion ? "rgba(10, 10, 15, 0.4)" : "transparent",
           }}
         >
           <RegionPanel />

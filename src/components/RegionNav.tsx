@@ -23,7 +23,9 @@ export default function RegionNav() {
             "linear-gradient(to top, rgba(10, 10, 15, 0.85) 0%, rgba(10, 10, 15, 0.4) 50%, transparent 100%)",
         }}
       >
-        <nav className="flex gap-2.5 overflow-x-auto justify-center pb-1 max-w-6xl mx-auto pointer-events-auto">
+        <nav className="flex gap-2.5 overflow-x-auto pb-1 px-2 mx-auto pointer-events-auto scrollbar-hide"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           {/* Start Tour pill */}
           <button
             onClick={startTour}

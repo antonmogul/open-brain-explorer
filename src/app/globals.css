@@ -40,11 +40,18 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(
-    ellipse at 50% 40%,
-    var(--region-color-dim, rgba(30, 30, 50, 0.3)) 0%,
-    var(--background) 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at 30% 50%,
+      var(--region-color-dim, rgba(30, 30, 50, 0.3)) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 70% 30%,
+      var(--region-color-dim, rgba(30, 30, 50, 0.15)) 0%,
+      transparent 50%
+    ),
+    var(--background);
   transition: background 800ms var(--ease-calm-fade);
   pointer-events: none;
   z-index: 0;
@@ -52,11 +59,12 @@ body::before {
 
 /* Glass card base */
 .glass {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
 }
 
 .glass-strong {
@@ -111,6 +119,11 @@ body::before {
 
 .card-enter {
   animation: cardSlideIn 600ms var(--ease-calm-fade) both;
+}
+
+/* Hide scrollbar for nav */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom scrollbar for panels */
