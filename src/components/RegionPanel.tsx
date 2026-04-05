@@ -3,9 +3,10 @@
 import { useBrainNavigation } from "@/hooks/useBrainNavigation";
 import { REGION_MAP } from "@/data/regions";
 import GlassCard from "./GlassCard";
+import TourControls from "./TourControls";
 
 export default function RegionPanel() {
-  const { selectedRegion } = useBrainNavigation();
+  const { selectedRegion, tourIndex } = useBrainNavigation();
 
   const region = selectedRegion ? REGION_MAP[selectedRegion] : null;
 
@@ -13,30 +14,37 @@ export default function RegionPanel() {
 
   return (
     <div className="h-full overflow-y-auto panel-scroll">
-      <div className="max-w-[520px] mx-auto px-8 pt-20 pb-12 space-y-5">
+      <div className="max-w-[480px] mx-auto px-4 py-2 space-y-5">
         {/* Region title */}
-        <div className="animate-slide-up mb-8">
+        <div className="animate-slide-up">
           <h2
-            className="font-display text-4xl md:text-5xl leading-tight tracking-tight"
+            className="font-display text-3xl md:text-4xl leading-tight tracking-tight"
             style={{ color: region.color }}
           >
             {region.name}
           </h2>
-          <p className="text-base text-white/40 mt-2 italic font-light">
+          <p className="text-sm text-white/40 mt-1.5 italic font-light">
             {region.subtitle}
           </p>
         </div>
 
+        {/* Tour controls inline */}
+        {tourIndex !== null && (
+          <div className="animate-fade-in" style={{ animationDelay: "100ms" }}>
+            <TourControls />
+          </div>
+        )}
+
         {/* Location */}
-        <GlassCard regionColor={region.color} index={0} className="p-6">
-          <div className="flex gap-4">
+        <GlassCard regionColor={region.color} index={0} className="p-5">
+          <div className="flex gap-3">
             <div
-              className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+              className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5"
               style={{ background: `${region.color}15` }}
             >
               <svg
-                width="16"
-                height="16"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 style={{ color: region.color }}
@@ -48,7 +56,7 @@ export default function RegionPanel() {
               </svg>
             </div>
             <div>
-              <p className="section-label mb-2">Location</p>
+              <p className="section-label mb-1.5">Location</p>
               <p className="text-sm text-white/65 leading-relaxed">
                 {region.content.location}
               </p>
@@ -57,13 +65,13 @@ export default function RegionPanel() {
         </GlassCard>
 
         {/* Key Functions */}
-        <GlassCard regionColor={region.color} index={1} className="p-6">
-          <p className="section-label mb-4">Key Functions</p>
-          <ul className="space-y-3">
+        <GlassCard regionColor={region.color} index={1} className="p-5">
+          <p className="section-label mb-3">Key Functions</p>
+          <ul className="space-y-2.5">
             {region.content.functions.map((fn, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm text-white/75">
+              <li key={i} className="flex items-start gap-2.5 text-sm text-white/75">
                 <span
-                  className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
+                  className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0"
                   style={{ background: region.color }}
                 />
                 <span className="leading-relaxed">{fn}</span>
@@ -73,9 +81,9 @@ export default function RegionPanel() {
         </GlassCard>
 
         {/* Description */}
-        <GlassCard regionColor={region.color} index={2} className="p-6">
-          <p className="section-label mb-4">About</p>
-          <div className="space-y-4">
+        <GlassCard regionColor={region.color} index={2} className="p-5">
+          <p className="section-label mb-3">About</p>
+          <div className="space-y-3">
             {region.content.description.split("\n\n").map((paragraph, i) => (
               <p
                 key={i}
@@ -91,12 +99,14 @@ export default function RegionPanel() {
         <GlassCard
           regionColor={region.color}
           index={3}
-          className="p-6"
+          className="p-5"
           variant="highlight"
         >
-          <div className="flex gap-3 items-start mb-3">
-            <span className="text-lg" role="img" aria-label="lightbulb">💡</span>
-            <p className="section-label pt-1">Fun Fact</p>
+          <div className="flex gap-2.5 items-start mb-2">
+            <span className="text-base" role="img" aria-label="lightbulb">
+              💡
+            </span>
+            <p className="section-label pt-0.5">Fun Fact</p>
           </div>
           <p className="text-sm text-white/75 leading-[1.75]">
             {region.content.funFact}

@@ -9,7 +9,6 @@ import RegionPanel from "./RegionPanel";
 import RegionLabel from "./RegionLabel";
 import RegionNav from "./RegionNav";
 import Header from "./Header";
-import TourControls from "./TourControls";
 import { REGION_MAP } from "@/data/regions";
 import type { RegionMap } from "@/lib/brain-geometry";
 import { CSS_EASINGS } from "@/lib/easing";
@@ -19,7 +18,7 @@ type BrainExplorerInnerProps = {
 };
 
 function BrainExplorerInner({ regionMap }: BrainExplorerInnerProps) {
-  const { selectedRegion, tourIndex } = useBrainNavigation();
+  const { selectedRegion } = useBrainNavigation();
   const [leftGeometry, setLeftGeometry] = useState<THREE.BufferGeometry | null>(null);
   const [rightGeometry, setRightGeometry] = useState<THREE.BufferGeometry | null>(null);
 
@@ -28,7 +27,7 @@ function BrainExplorerInner({ regionMap }: BrainExplorerInnerProps) {
   useEffect(() => {
     if (region) {
       document.documentElement.style.setProperty("--region-color", region.color);
-      document.documentElement.style.setProperty("--region-color-dim", `${region.color}45`);
+      document.documentElement.style.setProperty("--region-color-dim", `${region.color}60`);
     } else {
       document.documentElement.style.setProperty("--region-color", "transparent");
       document.documentElement.style.setProperty("--region-color-dim", "rgba(25, 25, 50, 0.25)");
@@ -45,15 +44,18 @@ function BrainExplorerInner({ regionMap }: BrainExplorerInnerProps) {
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
+      {/* Abstract colour background that shifts with region */}
+      <div className="region-bg" />
+
       <Header />
 
-      {/* Main layout */}
+      {/* Main layout — persistent 75/25 split */}
       <div className="absolute inset-0 z-0 flex">
-        {/* Left: 3D viewport */}
+        {/* Left: 3D viewport — always ~75% */}
         <div
           className="relative h-full transition-all duration-1000"
           style={{
-            width: selectedRegion ? "42%" : "100%",
+            width: selectedRegion ? "60%" : "75%",
             transitionTimingFunction: CSS_EASINGS.calmMove,
           }}
         >
@@ -97,35 +99,26 @@ function BrainExplorerInner({ regionMap }: BrainExplorerInnerProps) {
                 </p>
               </div>
 
-              {/* Tour controls */}
-              {tourIndex !== null && (
-                <div className="mt-5 animate-fade-in" style={{ animationDelay: "400ms" }}>
-                  <TourControls />
-                </div>
-              )}
-
               <div className="flex-1" />
             </div>
           )}
         </div>
 
-        {/* Right: Info panel with glass background */}
+        {/* Right: Sidebar — always visible */}
         <div
-          className="h-full transition-all duration-1000 overflow-hidden"
+          className="h-full transition-all duration-1000 overflow-hidden flex flex-col"
           style={{
-            width: selectedRegion ? "58%" : "0%",
-            opacity: selectedRegion ? 1 : 0,
+            width: selectedRegion ? "40%" : "25%",
             transitionTimingFunction: CSS_EASINGS.calmMove,
           }}
         >
-          <div className="h-full glass-panel">
-            <RegionPanel />
+          <div className="flex-1 overflow-hidden p-5 pt-20">
+            {selectedRegion ? <RegionPanel /> : <RegionNav />}
           </div>
         </div>
       </div>
 
       <RegionLabel />
-      <RegionNav />
     </div>
   );
 }
