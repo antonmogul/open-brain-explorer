@@ -107,9 +107,9 @@ export default function IsolatedRegion({
   if (!region) return null;
 
   return (
-    <div className="w-full aspect-square max-w-[200px] md:max-w-[360px] mx-auto">
+    <div className="w-full aspect-[4/3] max-w-[280px] md:max-w-[480px] mx-auto">
       <Canvas
-        camera={{ position: [0, 0, 28], fov: 40 }}
+        camera={{ position: [0, 0, 35], fov: 45 }}
         style={{ background: "transparent" }}
         gl={{ antialias: true, alpha: true }}
         dpr={[1, 2]}
