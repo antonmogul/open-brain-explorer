@@ -1,10 +1,13 @@
 import * as THREE from "three";
-import {
-  DEFAULT_COLOR_RGB,
-  DIMMED_MULTIPLIER,
-  HOVER_INTENSITY,
-  REGION_MAP,
-} from "@/data/regions";
+import { REGION_MAP } from "@/data/regions";
+
+export type ColorSettings = {
+  sulcalMin: number;
+  sulcalContrast: number;
+  brainGray: number;
+  hoverIntensity: number;
+  dimmedMultiplier: number;
+};
 
 export type RegionMap = Record<
   string,
@@ -34,32 +37,31 @@ export function buildFaceToRegionMap(
  * Each face has 3 vertices. In non-indexed geometry, we have faceCount * 3 vertices.
  * In indexed geometry, we colour vertices by their face membership.
  *
- * @param geometry     The BufferGeometry of the hemisphere mesh
- * @param faceToRegion Map from face index to region ID
- * @param hoveredRegion Currently hovered region ID (or null)
+ * @param geometry       The BufferGeometry of the hemisphere mesh
+ * @param faceToRegion   Map from face index to region ID
+ * @param hoveredRegion  Currently hovered region ID (or null)
  * @param selectedRegion Currently selected region ID (or null)
+ * @param faceNormalsY   Pre-computed Y component of each face normal (for sulcal shading)
+ * @param colorSettings  Runtime color settings from the controls panel
  * @returns Float32Array of RGB values (3 per vertex)
  */
 export function computeFaceColors(
   geometry: THREE.BufferGeometry,
   faceToRegion: Map<number, string>,
   hoveredRegion: string | null,
-  selectedRegion: string | null
+  selectedRegion: string | null,
+  faceNormalsY: Float32Array | null,
+  colorSettings: ColorSettings
 ): Float32Array {
+  const { brainGray, hoverIntensity, dimmedMultiplier, sulcalMin, sulcalContrast } = colorSettings;
+  const defaultColor: [number, number, number] = [brainGray, brainGray, brainGray];
+
   const index = geometry.index;
   const positionCount = geometry.attributes.position.count;
 
-  // For indexed geometry, we need to convert to non-indexed to have per-face colours
-  // But we can also use a vertex colour approach where each vertex gets coloured by its face
-  // Since vertices may be shared, we need non-indexed geometry for true per-face colouring
-
   if (index) {
-    // Indexed geometry: each face is 3 indices into the vertex buffer
     const faceCount = index.count / 3;
     const colors = new Float32Array(positionCount * 3);
-
-    // Track which colour each vertex gets (last face wins for shared vertices)
-    // For clean per-face colours, the geometry should be non-indexed
     const vertexFaceMap = new Map<number, number>();
 
     for (let f = 0; f < faceCount; f++) {
@@ -77,7 +79,10 @@ export function computeFaceColors(
         faceIdx !== undefined ? faceIdx : -1,
         faceToRegion,
         hoveredRegion,
-        selectedRegion
+        selectedRegion,
+        defaultColor,
+        hoverIntensity,
+        dimmedMultiplier
       );
       colors[v * 3] = color[0];
       colors[v * 3 + 1] = color[1];
@@ -86,17 +91,25 @@ export function computeFaceColors(
 
     return colors;
   } else {
-    // Non-indexed: every 3 vertices = one face
     const faceCount = positionCount / 3;
     const colors = new Float32Array(positionCount * 3);
 
     for (let f = 0; f < faceCount; f++) {
-      const color = getFaceColor(f, faceToRegion, hoveredRegion, selectedRegion);
+      // Sulcal depth shading: blend region/default color with normal-based brightness
+      const normalY = faceNormalsY ? faceNormalsY[f] : 0.5;
+      const sulcalBrightness = sulcalMin + Math.max(0, normalY) * sulcalContrast;
+      const sulcalGray = Math.min(0.95, Math.max(0.2, sulcalBrightness));
+
+      const baseColor = getFaceColor(
+        f, faceToRegion, hoveredRegion, selectedRegion,
+        defaultColor, hoverIntensity, dimmedMultiplier
+      );
+
       for (let v = 0; v < 3; v++) {
         const idx = (f * 3 + v) * 3;
-        colors[idx] = color[0];
-        colors[idx + 1] = color[1];
-        colors[idx + 2] = color[2];
+        colors[idx] = baseColor[0] * sulcalGray / brainGray;
+        colors[idx + 1] = baseColor[1] * sulcalGray / brainGray;
+        colors[idx + 2] = baseColor[2] * sulcalGray / brainGray;
       }
     }
 
@@ -111,43 +124,41 @@ function getFaceColor(
   faceIdx: number,
   faceToRegion: Map<number, string>,
   hoveredRegion: string | null,
-  selectedRegion: string | null
+  selectedRegion: string | null,
+  defaultColor: [number, number, number],
+  hoverIntensity: number,
+  dimmedMultiplier: number
 ): [number, number, number] {
   const regionId = faceToRegion.get(faceIdx);
 
   if (selectedRegion) {
-    // A region is selected
     if (regionId === selectedRegion) {
-      // Full colour for selected region
       const region = REGION_MAP[regionId];
-      return region ? region.colorRgb : DEFAULT_COLOR_RGB;
+      return region ? region.colorRgb : defaultColor;
     } else {
-      // Dim everything else
       return [
-        DEFAULT_COLOR_RGB[0] * DIMMED_MULTIPLIER,
-        DEFAULT_COLOR_RGB[1] * DIMMED_MULTIPLIER,
-        DEFAULT_COLOR_RGB[2] * DIMMED_MULTIPLIER,
+        defaultColor[0] * dimmedMultiplier,
+        defaultColor[1] * dimmedMultiplier,
+        defaultColor[2] * dimmedMultiplier,
       ];
     }
   }
 
   if (hoveredRegion && regionId === hoveredRegion) {
-    // Hover glow at 60% intensity
     const region = REGION_MAP[regionId];
     if (region) {
       return [
-        region.colorRgb[0] * HOVER_INTENSITY +
-          DEFAULT_COLOR_RGB[0] * (1 - HOVER_INTENSITY),
-        region.colorRgb[1] * HOVER_INTENSITY +
-          DEFAULT_COLOR_RGB[1] * (1 - HOVER_INTENSITY),
-        region.colorRgb[2] * HOVER_INTENSITY +
-          DEFAULT_COLOR_RGB[2] * (1 - HOVER_INTENSITY),
+        region.colorRgb[0] * hoverIntensity +
+          defaultColor[0] * (1 - hoverIntensity),
+        region.colorRgb[1] * hoverIntensity +
+          defaultColor[1] * (1 - hoverIntensity),
+        region.colorRgb[2] * hoverIntensity +
+          defaultColor[2] * (1 - hoverIntensity),
       ];
     }
   }
 
-  // Default grey
-  return [...DEFAULT_COLOR_RGB];
+  return [...defaultColor];
 }
 
 /**

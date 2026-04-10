@@ -14,11 +14,11 @@ export default function RegionPanel() {
 
   return (
     <div className="h-full overflow-y-auto panel-scroll">
-      <div className="max-w-[480px] mx-auto px-4 py-2 space-y-5">
+      <div className="max-w-full md:max-w-[480px] mx-auto px-1 md:px-4 py-2 space-y-4 md:space-y-5">
         {/* Region title */}
         <div className="animate-slide-up">
           <h2
-            className="font-display text-3xl md:text-4xl leading-tight tracking-tight"
+            className="font-display text-2xl md:text-4xl leading-tight tracking-tight"
             style={{ color: region.color }}
           >
             {region.name}
@@ -36,7 +36,7 @@ export default function RegionPanel() {
         )}
 
         {/* Location */}
-        <GlassCard regionColor={region.color} index={0} className="p-5">
+        <GlassCard regionColor={region.color} index={0} className="p-3.5 md:p-5">
           <div className="flex gap-3">
             <div
               className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5"
@@ -65,7 +65,7 @@ export default function RegionPanel() {
         </GlassCard>
 
         {/* Key Functions */}
-        <GlassCard regionColor={region.color} index={1} className="p-5">
+        <GlassCard regionColor={region.color} index={1} className="p-3.5 md:p-5">
           <p className="section-label mb-3">Key Functions</p>
           <ul className="space-y-2.5">
             {region.content.functions.map((fn, i) => (
@@ -81,7 +81,7 @@ export default function RegionPanel() {
         </GlassCard>
 
         {/* Description */}
-        <GlassCard regionColor={region.color} index={2} className="p-5">
+        <GlassCard regionColor={region.color} index={2} className="p-3.5 md:p-5">
           <p className="section-label mb-3">About</p>
           <div className="space-y-3">
             {region.content.description.split("\n\n").map((paragraph, i) => (
@@ -99,7 +99,7 @@ export default function RegionPanel() {
         <GlassCard
           regionColor={region.color}
           index={3}
-          className="p-5"
+          className="p-3.5 md:p-5"
           variant="highlight"
         >
           <div className="flex gap-2.5 items-start mb-2">

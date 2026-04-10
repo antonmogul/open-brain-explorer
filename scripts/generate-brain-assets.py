@@ -2,7 +2,7 @@
 """
 Generate brain mesh assets for Open Brain Explorer.
 
-Fetches fsaverage5 pial surface meshes and Destrieux atlas from nilearn,
+Fetches fsaverage6 pial surface meshes and Destrieux atlas from nilearn,
 maps atlas labels to 11 simplified brain regions, and exports:
   - brain-left.glb   (left hemisphere pial surface)
   - brain-right.glb  (right hemisphere pial surface)
@@ -17,6 +17,7 @@ import sys
 import warnings
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 warnings.filterwarnings("ignore")
 
@@ -26,7 +27,7 @@ try:
     import trimesh
 except ImportError as e:
     print(f"Missing dependency: {e}")
-    print("Install with: pip install nilearn nibabel trimesh numpy")
+    print("Install with: pip install nilearn nibabel trimesh numpy scipy")
     sys.exit(1)
 
 # Output directory
@@ -142,27 +143,56 @@ def main():
     print("=" * 60)
 
     # Fetch data
-    print("\nFetching fsaverage5 surface meshes...")
-    fsaverage = nilearn.datasets.fetch_surf_fsaverage(mesh="fsaverage5")
+    print("\nFetching fsaverage6 surface meshes...")
+    fsaverage = nilearn.datasets.fetch_surf_fsaverage(mesh="fsaverage6")
 
-    print("Fetching Destrieux atlas...")
+    print("Fetching Destrieux atlas (fsaverage5 resolution)...")
     atlas = nilearn.datasets.fetch_atlas_surf_destrieux()
 
+    # Also fetch fsaverage5 for atlas-to-mesh resampling
+    print("Fetching fsaverage5 for atlas coordinate reference...")
+    fsaverage5 = nilearn.datasets.fetch_surf_fsaverage(mesh="fsaverage5")
+
     region_map = {}
+
+    # First pass: compute the combined center of both hemispheres
+    # so we can center them together (preserving their natural separation)
+    all_verts = []
+    for hemi in ["left", "right"]:
+        pial_gii = nib.load(fsaverage[f"pial_{hemi}"])
+        all_verts.append(pial_gii.darrays[0].data)
+    combined_center = np.concatenate(all_verts, axis=0).mean(axis=0)
+    print(f"  Combined center: {combined_center}")
+
+    # Compute a single scale factor from the combined bounding box
+    all_centered = np.concatenate(all_verts, axis=0) - combined_center
+    combined_extents = all_centered.max(axis=0) - all_centered.min(axis=0)
+    scale = 50.0 / max(combined_extents)
+    print(f"  Combined extents: {combined_extents}, scale: {scale:.4f}")
 
     for hemisphere in ["left", "right"]:
         print(f"\n--- {hemisphere.upper()} HEMISPHERE ---")
 
-        # Load mesh (GIfTI format)
-        mesh_path = fsaverage[f"pial_{hemisphere}"]
-        gii = nib.load(mesh_path)
-        vertices = gii.darrays[0].data
-        faces = gii.darrays[1].data
+        # Load high-res pial surface
+        pial_gii = nib.load(fsaverage[f"pial_{hemisphere}"])
+        vertices = pial_gii.darrays[0].data.copy()
+        faces = pial_gii.darrays[1].data
         print(f"  Mesh: {len(vertices)} vertices, {len(faces)} faces")
 
-        # Get atlas vertex labels
-        vertex_labels = atlas[f"map_{hemisphere}"]
-        print(f"  Atlas: {len(vertex_labels)} vertex labels, {len(atlas['labels'])} region names")
+        # Load fsaverage5 mesh for atlas coordinate reference
+        atlas_mesh_path = fsaverage5[f"pial_{hemisphere}"]
+        atlas_gii = nib.load(atlas_mesh_path)
+        atlas_vertices = atlas_gii.darrays[0].data
+
+        # Get atlas vertex labels (at fsaverage5 resolution)
+        atlas_labels_5 = atlas[f"map_{hemisphere}"]
+        print(f"  Atlas: {len(atlas_labels_5)} labels (fsaverage5), resampling to {len(vertices)} vertices...")
+
+        # Resample atlas labels from fsaverage5 to fsaverage6 using nearest-neighbor
+        tree = cKDTree(atlas_vertices)
+        _, nearest_idx = tree.query(vertices)
+        vertex_labels = atlas_labels_5[nearest_idx]
+        print(f"  Resampled: {len(vertex_labels)} vertex labels")
 
         # Convert vertex labels to face labels (majority vote)
         face_labels = np.zeros(len(faces), dtype=vertex_labels.dtype)
@@ -203,11 +233,23 @@ def main():
 
         # Export GLB
         mesh = trimesh.Trimesh(vertices=vertices.copy(), faces=faces.copy())
-        # Centre
-        mesh.vertices -= mesh.vertices.mean(axis=0)
-        # Scale to reasonable size for Three.js
-        scale = 50.0 / max(mesh.extents)
+        # Centre using COMBINED center (preserves hemisphere separation)
+        mesh.vertices -= combined_center
+        # Scale using COMBINED scale factor (both hemispheres same scale)
         mesh.vertices *= scale
+
+        # Bake orientation for Three.js:
+        # fsaverage coords: X=left-right (+X = right), Y=anterior-posterior, Z=superior-inferior
+        # Three.js expects: X=right, Y=up, Z=toward camera
+        # For lateral view (camera looking at the OUTER/lateral surface):
+        #   new_x = -Y (anterior points right on screen)
+        #   new_y = Z  (superior points up)
+        #   new_z = X  (lateral surface faces camera — +X is right side)
+        verts = mesh.vertices.copy()
+        mesh.vertices[:, 0] = -verts[:, 1]  # X ← -Y
+        mesh.vertices[:, 1] = verts[:, 2]   # Y ← Z
+        mesh.vertices[:, 2] = verts[:, 0]   # Z ← X (flipped to show lateral)
+        print(f"  Baked orientation: fsaverage → Three.js lateral view")
 
         glb_path = os.path.join(OUT_DIR, f"brain-{hemisphere}.glb")
         mesh.export(glb_path, file_type="glb")
@@ -248,7 +290,7 @@ def main():
         len(h.get("left", [])) + len(h.get("right", []))
         for h in region_map.values()
     )
-    print(f"Total mapped faces: {total_faces} / 40960 (2 x 20480)")
+    print(f"Total mapped faces: {total_faces}")
     print("Done!")
 
 

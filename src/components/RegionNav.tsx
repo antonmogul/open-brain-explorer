@@ -51,7 +51,7 @@ export default function RegionNav() {
               onClick={() => selectRegion(region.id)}
               onMouseEnter={() => hoverRegion(region.id)}
               onMouseLeave={() => hoverRegion(null)}
-              className="w-full text-left px-4 py-3 rounded-xl cursor-pointer
+              className="w-full text-left px-4 py-3.5 md:py-3 rounded-xl cursor-pointer
                 flex items-center gap-3 transition-all duration-300"
               style={{
                 color: isHovered ? region.color : "rgba(255,255,255,0.55)",

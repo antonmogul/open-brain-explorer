@@ -6,6 +6,7 @@ import { OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import BrainModel from "./BrainModel";
+import SceneLighting from "./SceneLighting";
 import { useBrainNavigation } from "@/hooks/useBrainNavigation";
 import { REGION_MAP } from "@/data/regions";
 import type { RegionMap } from "@/lib/brain-geometry";
@@ -38,7 +39,7 @@ function CameraController() {
         controls.update();
       });
     } else {
-      const homePos = new THREE.Vector3(0, 5, 85);
+      const homePos = new THREE.Vector3(0, 2, 70);
       const homeTarget = new THREE.Vector3(0, 0, 0);
       const startPos = controls.object.position.clone();
       const startTarget = controls.target.clone();
@@ -89,8 +90,8 @@ export default function BrainScene({
   return (
     <Canvas
       camera={{
-        position: [0, 5, 85],
-        fov: 42,
+        position: [0, 2, 70],
+        fov: 45,
         near: 0.1,
         far: 500,
       }}
@@ -98,11 +99,7 @@ export default function BrainScene({
       gl={{ antialias: true, alpha: true }}
       dpr={[1, 2]}
     >
-      {/* Lighting — slightly warmer for glass aesthetic */}
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[-5, 8, 5]} intensity={0.9} />
-      <directionalLight position={[5, -2, -5]} intensity={0.25} />
-      <directionalLight position={[0, 10, -8]} intensity={0.15} />
+      <SceneLighting />
 
       <CameraController />
 

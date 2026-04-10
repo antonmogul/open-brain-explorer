@@ -7,13 +7,13 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-20 pointer-events-none">
-      <div className="px-8 py-6 flex items-center">
+      <div className="px-4 py-4 md:px-8 md:py-6 flex items-center">
         {selectedRegion ? (
           <button
             onClick={goHome}
-            className="pointer-events-auto flex items-center gap-2.5 text-[13px] text-white/50
+            className="pointer-events-auto flex items-center gap-2 text-[13px] text-white/50
               hover:text-white/90 transition-all duration-300 cursor-pointer
-              glass-pill px-5 py-2.5 font-medium tracking-wide"
+              glass-pill px-4 py-2.5 md:px-5 font-medium tracking-wide"
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
               <path
@@ -27,7 +27,7 @@ export default function Header() {
             Back
           </button>
         ) : (
-          <h1 className="font-display text-xl text-white/70 tracking-wide">
+          <h1 className="font-display text-lg md:text-xl text-white/70 tracking-wide">
             Parts of the Brain
           </h1>
         )}

@@ -12,7 +12,7 @@ export default function RegionLabel() {
   if (!region) return null;
 
   return (
-    <div className="fixed top-24 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+    <div className="fixed bottom-4 md:bottom-auto md:top-24 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
       <div
         className="glass-card px-6 py-3.5 text-center animate-fade-in"
         style={{ borderColor: `${region.color}25` }}

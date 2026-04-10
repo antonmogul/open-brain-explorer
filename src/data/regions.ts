@@ -170,7 +170,7 @@ export const REGIONS: BrainRegion[] = [
       description:
         "The visual cortex is your brain's image processor, transforming the light that enters your eyes into the rich visual world you experience. Despite being located at the very back of your head — as far from your eyes as possible — it is the largest sensory area in the brain, reflecting just how much of our cognition is devoted to vision.\n\nVisual processing is hierarchical and extraordinarily sophisticated. The primary visual cortex (V1) first detects basic features like edges, lines, and contrast. This information then flows forward through a cascade of increasingly complex processing areas: V2 processes contours and textures, V4 handles colour, and V5/MT specialises in motion. By the time visual information reaches the temporal lobe, your brain can recognise faces, read words, and identify objects.\n\nRemarkably, the visual cortex contains a precise map of your visual field — the left visual cortex processes what you see on the right, and vice versa. This retinotopic map is so precise that neuroscientists can use brain scanning to reconstruct rough images of what a person is looking at.",
       funFact:
-        "About 30% of your entire cerebral cortex is involved in visual processing — more than all your other senses combined. Humans are profoundly visual creatures: we process images 60,000 times faster than text.",
+        "About 30% of your entire cerebral cortex is involved in visual processing — more than all your other senses combined. Your visual cortex can detect and begin processing a new image in as little as 13 milliseconds, making vision by far your fastest sense.",
     },
   },
   {
@@ -220,7 +220,7 @@ export const REGIONS: BrainRegion[] = [
       description:
         "The hippocampus is your brain's memory gateway — the critical structure that allows you to form new lasting memories. Named for its resemblance to a seahorse (hippokampos in Greek), this small curved structure punches far above its weight in importance.\n\nEvery new explicit memory you form — a name, a fact, an experience — passes through the hippocampus before being stored more permanently across the cortex. It acts like a librarian, indexing new memories and linking them to existing knowledge. During sleep, the hippocampus replays the day's experiences, gradually transferring memories to long-term cortical storage.\n\nThe hippocampus is also your internal GPS. London taxi drivers, who must memorise the city's 25,000 streets, have measurably larger hippocampi than average. This dual role in memory and navigation is deeply connected — our ability to remember events is intimately tied to our sense of place. When you recall a memory, you often first remember where you were.",
       funFact:
-        "The hippocampus is one of only two brain regions where new neurons continue to grow throughout adult life (a process called neurogenesis). Exercise is one of the most powerful stimulators of hippocampal neurogenesis — a 30-minute jog can literally help you grow new brain cells for memory.",
+        "The hippocampus is one of the few brain regions where new neuron growth has been observed in adults — a process called neurogenesis that remains an active area of research. Exercise appears to be one of the most powerful stimulators of hippocampal health, with studies showing that regular aerobic activity is associated with increased hippocampal volume and improved memory performance.",
     },
   },
   {
@@ -303,10 +303,6 @@ export const REGIONS: BrainRegion[] = [
 export const REGION_MAP: Record<string, BrainRegion> = Object.fromEntries(
   REGIONS.map((r) => [r.id, r])
 );
-
-export const DEFAULT_COLOR_RGB: [number, number, number] = [0.78, 0.78, 0.78]; // #c8c8c8
-export const DIMMED_MULTIPLIER = 0.3;
-export const HOVER_INTENSITY = 0.6;
 
 /** Tour order: evolutionary importance, front-to-back */
 export const TOUR_ORDER: string[] = [
